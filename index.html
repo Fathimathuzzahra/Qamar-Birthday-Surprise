@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Journey ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#2b1055,#512b81,#ff758c);
+    background-size:400% 400%;
+    animation:bgMove 18s infinite;
+    overflow:hidden;
+    color:#fff;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.page{
+    min-height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    text-align:center;
+    position:relative;
+}
+.page.active{display:flex}
+
+/* ✨ sparkles */
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:radial-gradient(circle,#fff,transparent);
+    border-radius:50%;
+    animation:sparkleMove 7s linear infinite;
+    opacity:.9;
+}
+@keyframes sparkleMove{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
+}
+
+/* 💕 hearts */
+.heart{
+    position:absolute;
+    font-size:22px;
+    opacity:.25;
+    animation:heartFloat 10s linear infinite;
+}
+@keyframes heartFloat{
+    from{transform:translateY(110vh) scale(.8)}
+    to{transform:translateY(-10vh) scale(1.3)}
+}
+
+/* text */
+.fade{opacity:0;animation:fadeIn 2s forwards}
+@keyframes fadeIn{to{opacity:1}}
+
+.arabic{
+    font-family:'Amiri',serif;
+    font-size:3.4em;
+    direction:rtl;
+}
+.title{font-size:2.4em;font-weight:bold}
+.text{font-size:1.4em;margin-top:12px}
+
+/* button */
+.next{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:14px 26px;
+    border:none;
+    border-radius:30px;
+    background:#fff;
+    color:#c2185b;
+    font-size:1.1em;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* calendar */
+.calendar{
+    background:rgba(255,255,255,.25);
+    padding:25px;
+    border-radius:20px;
+}
+.calendar .day{font-size:4em;font-weight:bold}
+
+/* box */
+.box{
+    background:rgba(255,255,255,.28);
+    padding:45px;
+    border-radius:30px;
+    cursor:pointer;
+    font-family:'Dancing Script',cursive;
+    font-size:2.6em;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+    100%{transform:scale(1)}
+}
+
+/* puzzle */
+.puzzle-box{
+    background:rgba(255,255,255,.25);
+    padding:30px;
+    border-radius:25px;
+}
+.puzzle{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+.slot,.piece{
+    width:90px;
+    height:40px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.slot{border:2px dashed #fff}
+.piece{
+    background:#fff;
+    color:#c2185b;
+    cursor:grab;
+    font-weight:bold;
+}
+.result{
+    font-size:2.2em;
+    margin-top:25px;
+    display:none;
+    font-weight:bold;
+}
+
+/* ameen */
+.ameen{
+    font-size:4em;
+    animation:drop 3s forwards;
+}
+@keyframes drop{
+    from{opacity:0;transform:translateY(-100px)}
+    to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active fade">
+    <div class="arabic">السلام عليكم</div>
+    <div class="title">Mr. Cute-e-Hayat 💖</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page fade">
+    <div class="title">Happy Birthday Sunnu 🎉</div>
+    <div class="text">Allah aapko hamesha khush rakhe</div>
+    <div class="text">Sehat, sukoon aur kamyabi se nawaze</div>
+    <div class="text">Aap meri har dua ka sabse khoobsurat aur lazmi hissa ho 💕</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page fade">
+    <div style="display:flex;gap:30px;flex-wrap:wrap;align-items:center">
+        <div class="calendar">
+            <div>February</div>
+            <div class="day">05</div>
+            <div>2026</div>
+        </div>
+        <div class="text">
+            Ye din tumse bhi zyada mujhe khaas hai,<br>
+            kyunki...duniya me mere aane se pehle hi<br>
+            Allah ne meri kahani tumse likha tha 💕<br>
+            Meri hifazat aur zimedari sab tumhara nam par kar diya <br>
+            Gaffar--💕--Fathima
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page fade">
+    <div class="title">Surah Ar-Rum (30:21)</div>
+    <div class="arabic">
+وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+    </div>
+    <div class="text">
+        Allah ki nishaniyon mein se ye bhi hai ke Usne tumhare liye tumhi mein se jode banaye,
+        taake tum unke paas sukoon pao,aur Usne tumhare darmiyan mohabbat aur rehmat rakh di💕
+    </div>
+</div>
+
+<!-- PAGE 5 PROMISE BOX -->
+<div class="page">
+    <div class="box" onclick="go(5)">Promise Box 💝<br><small>Open</small></div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page fade">
+    <div class="text">
+        Allah ne mujhe aapke liye banaya hai<br>
+        aur main wada karti hoon ke main har lamha<br>
+        aapka sukoon banungi aur aapke saath nibhaungi 💍
+    </div>
+</div>
+
+<!-- PAGE 7 LOVE JOURNEY -->
+<div class="page">
+    <div class="box" onclick="go(7)">Our Love Journey 💝<br><small>Open</small></div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page fade">
+    <div class="title"><strong>7 Saal… Haay</strong>😊💖</div>
+    <div class="text">
+        Ye sirf guzra hua waqt nahi tha,<br>
+        ye imtihaan tha sabar tha,<br>
+        Aur etne saare mushkil o ke baad b<br>
+        Hum yek dusre ko aur zyada chahte aye hai💕<br>
+
+
+        Aage ke zindagi me b mai aapka sath kabhi nahi chodungi..
+    </div>
+</div>
+
+<!-- PAGE 9 PUZZLE -->
+<div class="page fade">
+    <div class="puzzle-box">
+        <div class="title">Arrange the Puzzle ✨</div>
+        <div class="puzzle" id="pieces"></div>
+        <div class="puzzle" id="slots"></div>
+        <div class="result" id="result">I Love You Mere Jaan 💖</div>
+    </div>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page fade">
+    <div class="title"><strong>Duniya se Jannat tak ka Safar</strong></div>
+    <div class="text">
+        Allah humein is rishtay ko mohabbat ke sath hamesha jode rakhe<br>
+        Duniya me b aur Jannat me b💕
+    </div>
+    <div class="arabic ameen">آمين</div>
+</div>
+
+<button class="next" onclick="nextPage()">Next →</button>
+
+<script>
+/* sparkles */
+for(let i=0;i<80;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"%";
+    s.style.right=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*7+"s";
+    document.body.appendChild(s);
+}
+
+/* hearts */
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"%";
+    h.style.right=Math.random()*100+"%";
+    h.style.animationDelay=Math.random()*7+"s";
+    document.body.appendChild(h);
+}
+
+/* navigation */
+let p=0;
+const pages=document.querySelectorAll('.page');
+const nextBtn=document.querySelector('.next');
+
+function updateNext(){
+    if(p===4 || p===6){
+        nextBtn.style.display="none";
+    }else{
+        nextBtn.style.display="block";
+    }
+}
+
+function nextPage(){
+    pages[p].classList.remove('active');
+    p=Math.min(p+1,pages.length-1);
+    pages[p].classList.add('active');
+    updateNext();
+}
+
+function go(n){
+    pages[p].classList.remove('active');
+    p=n;
+    pages[p].classList.add('active');
+    updateNext();
+}
+
+/* puzzle */
+const words=["I","Love","You","Mere","Jaan"];
+const pieces=document.getElementById("pieces");
+const slots=document.getElementById("slots");
+let done=0;
+
+if(pieces){
+words.sort(()=>Math.random()-0.5).forEach(w=>{
+    let piece=document.createElement("div");
+    piece.className="piece";
+    piece.textContent=w;
+    piece.draggable=true;
+    pieces.appendChild(piece);
+
+    let slot=document.createElement("div");
+    slot.className="slot";
+    slots.appendChild(slot);
+
+    slot.ondragover=e=>e.preventDefault();
+    slot.ondrop=()=>{
+        slot.textContent=w;
+        piece.remove();
+        done++;
+        if(done===words.length){
+            document.getElementById("result").style.display="block";
+        }
+    };
+});
+}
+
+updateNext();
+</script>
+
+</body>
+</html>
